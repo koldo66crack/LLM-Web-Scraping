@@ -1,0 +1,84 @@
+---
+alwaysApply: true
+---
+
+Phase 1: Collect Listing URLs (Pagination Scraper)
+The goal of Phase 1 is to extract all valid listing URLs from the search results page using purely hard-coded logic (no AI involved).
+
+Rules:
+Visit every page of the search results.
+
+On each page:
+
+Extract all valid listing URLs.
+
+A valid URL must:
+
+Use http or https
+
+Match the platform's pattern for individual listing pages (e.g. RentHop format)
+
+Not be an ad, redirect, or duplicate
+
+Deduplicate based on normalized URL (e.g., remove query params or anchors)
+
+Store the results in:
+
+json
+Copy
+Edit
+{
+  "listing_urls": [
+    "https://www.renthop.com/listing/123-main-st-apt-2b...",
+    ...
+  ]
+}
+Phase 2: Extract Listing Details (Hybrid Scraper)
+The goal of Phase 2 is to extract structured data from each individual listing page by combining targeted HTML heuristics with LLM-based parsing.
+
+Pipeline:
+Visit each listing URL
+
+Use hard-coded rules (e.g., BeautifulSoup or XPath) to extract only the relevant HTML snippets, including:
+
+Main content container
+
+Pricing section
+
+Description
+
+Address block
+
+Amenities
+
+Photos (with alt and src)
+
+Format the extracted snippets as a prompt-friendly input for the LLM
+
+Feed this cleaned content into the LLM with a structured prompt to extract data following this SCHEMA:
+
+json
+Copy
+Edit
+{
+  "title": "string",
+  "marketplace": "string",
+  "building_address": "string",
+  "unit_number": "string",
+  "zip_code": "string",
+  "monthly_rent": "number",
+  "listed_by": ["string"],
+  "bedrooms": "string or number",
+  "bathrooms": "string or number",
+  "sqft": "number",
+  "description": "string",
+  "amenities": ["string"],
+  "listing_photos": ["string (URL)"],
+  "time_on_market": "string or number"
+}
+Guidelines:
+Missing fields should be represented as null or empty string ("")
+
+Ensure field values are normalized (e.g., "2 Beds" → "2", $3,200/mo → 3200)
+
+All LLM prompts and HTML snippets should be logged for reproducibility and debugging

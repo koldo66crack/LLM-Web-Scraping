@@ -1,0 +1,54 @@
+---
+alwaysApply: false
+---
+Phase 1: Collect Listing URLs (Pagination Scraper)
+Navigate through all pages in the search results.
+
+On each page:
+
+Extract all URLs that lead to individual rental listing pages.
+
+Only include URLs that:
+
+Are valid (http/https)
+
+Match the RentHop listing URL pattern
+
+Are not duplicates or ads
+
+Output format:
+
+{
+  "listing_urls": [
+    "https://www.renthop.com/listing/123-main-st-apt-2b...",
+    "https://www.renthop.com/listing/456-park-ave-apt-6f...",
+    ...
+  ]
+}
+
+
+Phase 2: Extract Listing Details (Detail Scraper)
+For each URL collected in Phase 1:
+
+Visit the page and extract the following fields, following the SCHEMA:
+{
+  "title": "string",
+  "marketplace": "string"
+  "building_address": "string",
+  "unit_number": "string",
+  "zip_code": "string",
+  "monthly_rent": "number",
+  "listed_by": ["string"],
+  "bedrooms": "string or number",
+  "bathrooms": "string or number",
+  "sqft": "number",
+  "description": "string",
+  "amenities": ["string"],
+  "listing_photos": ["string (URL)"],
+  "time_on_market": "string or number"
+  "latitude": "number"
+  "longitude": "number"
+}
+
+
+---

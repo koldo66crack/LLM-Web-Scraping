@@ -1,0 +1,2 @@
+# Basic requirements
+jsonschema  # For optional schema validation 
